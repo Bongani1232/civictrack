@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicTrack</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; color: #333; }
+        nav {
+            background: #1a3c5e;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .nav-brand { color: white; font-size: 22px; font-weight: 700; text-decoration: none; letter-spacing: 1px; }
+        .nav-brand span { color: #4fc3f7; }
+        .nav-links a {
+            color: #1a3c5e;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 15px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.2s;
+            background: #4fc3f7;
+            border: 2px solid #4fc3f7;
+            font-weight: 600;
+        }
+        .nav-links a:hover { background: #29b6f6; border-color: #29b6f6; color: #1a3c5e; transform: translateY(-1px); box-shadow: 0 2px 8px rgba(79,195,247,0.3); }
+        .container { max-width: 960px; margin: 35px auto; padding: 0 20px; }
+        .card { background: white; border-radius: 10px; padding: 30px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        h1 { color: #1a3c5e; margin-bottom: 10px; font-size: 26px; }
+        h2 { color: #1a3c5e; margin-bottom: 12px; font-size: 18px; }
+        .btn {
+            background: #2d6a9f; color: white; padding: 11px 24px;
+            border: none; border-radius: 6px; cursor: pointer;
+            text-decoration: none; display: inline-block;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+        }
+        .btn:hover { background: #1a3c5e; }
+        .btn-outline {
+            background: white; color: #2d6a9f;
+            border: 2px solid #2d6a9f; margin-left: 10px;
+        }
+        .btn-outline:hover { background: #e8f4ff; }
+
+        /* Status badges with colour AND shape */
+        .badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600;
+        }
+        .badge-pending   { background: #fff3cd; color: #856404; }
+        .badge-in_progress { background: #cce5ff; color: #004085; }
+        .badge-resolved  { background: #d4edda; color: #155724; }
+
+        /* Form styles */
+        .form-group { margin-bottom: 20px; }
+        label { font-weight: 600; color: #1a3c5e; display: block; margin-bottom: 6px; }
+        input[type=text], input[type=file], select, textarea {
+            width: 100%; padding: 10px 12px;
+            border: 1.5px solid #c5d8ee; border-radius: 6px;
+            font-size: 15px; background: #f8fbff; outline: none;
+        }
+        input:focus, select:focus, textarea:focus { border-color: #2d6a9f; background: white; }
+
+        /* Category icon buttons */
+        .category-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; margin-top: 6px; }
+        .cat-btn {
+            border: 2px solid #c5d8ee; background: #f8fbff;
+            border-radius: 8px; padding: 12px 6px; cursor: pointer;
+            text-align: center; font-size: 13px; font-weight: 600;
+            color: #1a3c5e; transition: all 0.2s; display: block;
+        }
+        .cat-btn:hover { border-color: #2d6a9f; background: #e8f4ff; }
+        .cat-btn input { display: none; }
+        .cat-btn.selected { border-color: #2d6a9f; background: #e8f4ff; }
+        .cat-icon { font-size: 24px; display: block; margin-bottom: 4px; }
+
+        /* Anonymous toggle box */
+        .anon-box {
+            display: flex; align-items: flex-start; gap: 12px;
+            background: #fff8e1; border: 1.5px solid #ffe082;
+            border-radius: 8px; padding: 14px 16px;
+        }
+        .anon-box input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; cursor: pointer; }
+
+        /* Dashboard table */
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #1a3c5e; color: white; padding: 12px 14px; text-align: left; font-size: 14px; }
+        td { padding: 11px 14px; border-bottom: 1px solid #e8eef5; font-size: 14px; }
+        tr:hover td { background: #f0f7ff; }
+
+        /* Filter buttons */
+        .filter-bar { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+        .filter-btn {
+            padding: 7px 16px; border: 2px solid #c5d8ee;
+            background: white; border-radius: 20px; cursor: pointer;
+            font-size: 13px; font-weight: 600; color: #1a3c5e; transition: all 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover { background: #2d6a9f; color: white; border-color: #2d6a9f; }
+
+        /* Community toggle */
+        .view-toggle {
+            display: flex; align-items: center; gap: 12px;
+            background: #e8f4ff; border-radius: 8px;
+            padding: 12px 16px; margin-bottom: 18px;
+        }
+        .toggle-wrap { position: relative; width: 46px; height: 26px; }
+        .toggle-wrap input { opacity: 0; width: 0; height: 0; }
+        .slider-track {
+            position: absolute; cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #aaa; border-radius: 26px; transition: 0.3s;
+        }
+        .slider-track:before {
+            position: absolute; content: "";
+            height: 20px; width: 20px; left: 3px; bottom: 3px;
+            background: white; border-radius: 50%; transition: 0.3s;
+        }
+        input:checked + .slider-track { background: #2d6a9f; }
+        input:checked + .slider-track:before { transform: translateX(20px); }
+
+        .success-box {
+            background: #d4edda; border: 1px solid #c3e6cb;
+            color: #155724; padding: 16px 20px;
+            border-radius: 8px; margin-bottom: 20px;
+        }
+        .ref-num { font-size: 32px; font-weight: 700; color: #2d6a9f; letter-spacing: 3px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="nav-brand">Civic<span>Track</span></a>
+        <div class="nav-links">
+            <a href="/reports/submit/">Report Issue</a>
+            <a href="/dashboard/">Dashboard</a>
+        </div>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+    <footer style="background: #1a3c5e; color: white; padding: 20px 0; margin-top: 40px;">
+        <div style="max-width: 960px; margin: 0 auto; padding: 0 20px; text-align: center;">
+            <h3>Contact Us</h3>
+            <p>Email: info@civictrack.gov.za</p>
+            <p>Phone: +27 21 123 4567</p>
+            <p>Address: 123 Civic Street, Kimberley, South Africa</p>
+            <p>&copy; 2026 CivicTrack. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

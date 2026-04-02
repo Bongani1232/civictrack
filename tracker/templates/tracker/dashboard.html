@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Issues – Dashboard</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #f0f2f5; }
+
+        header {
+            background: #1a6b3c;
+            color: white;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 { font-size: 1.2rem; }
+        nav a { color: white; text-decoration: none; margin-left: 16px; font-size: 0.9rem; }
+        nav a:hover { text-decoration: underline; }
+
+        .container { max-width: 900px; margin: 30px auto; padding: 0 16px; }
+
+        
+        .page-title { color: #1a6b3c; margin-bottom: 20px; font-size: 1.4rem; }
+
+        
+        .stats-bar {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            flex: 1;
+            min-width: 140px;
+            background: white;
+            border-radius: 8px;
+            padding: 16px 20px;
+            text-align: center;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            border-top: 4px solid #ccc;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: transform 0.1s;
+        }
+        .stat-card:hover { transform: translateY(-2px); }
+        .stat-card.all   { border-top-color: #1a6b3c; }
+        .stat-card.pending { border-top-color: #f0ad4e; }
+        .stat-card.in_progress { border-top-color: #5bc0de; }
+        .stat-card.resolved { border-top-color: #5cb85c; }
+        .stat-number { font-size: 2rem; font-weight: bold; color: #333; }
+        .stat-label  { font-size: 0.82rem; color: #777; margin-top: 4px; }
+
+        
+        .legend {
+            background: white;
+            border-radius: 8px;
+            padding: 14px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .legend span { font-size: 0.85rem; display: flex; align-items: center; gap: 6px; }
+        .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+        .dot-red    { background: #e74c3c; }
+        .dot-yellow { background: #f0ad4e; }
+        .dot-green  { background: #5cb85c; }
+        .legend-title { font-weight: bold; font-size: 0.85rem; color: #555; margin-right: 4px; }
+
+        
+        .filter-bar { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+        .filter-btn {
+            padding: 7px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            border: 2px solid transparent;
+            color: white;
+        }
+        .filter-btn.all        { background: #1a6b3c; }
+        .filter-btn.pending    { background: #f0ad4e; color: #333; }
+        .filter-btn.in_progress{ background: #5bc0de; }
+        .filter-btn.resolved   { background: #5cb85c; }
+        .filter-btn:hover      { opacity: 0.85; }
+
+        /* ── Issue cards ── */
+        .issue-card {
+            background: white;
+            border-radius: 6px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            border-left: 6px solid #ccc;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .issue-card.pending     { border-left-color: #f0ad4e; }
+        .issue-card.in_progress { border-left-color: #5bc0de; }
+        .issue-card.resolved    { border-left-color: #5cb85c; }
+
+        .issue-info h3 { font-size: 1rem; margin-bottom: 4px; }
+        .issue-info p  { font-size: 0.85rem; color: #555; }
+        .issue-meta    { font-size: 0.78rem; color: #888; margin-top: 6px; }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            white-space: nowrap;
+            align-self: center;
+        }
+        .badge-pending     { background: #fff3cd; color: #856404; }
+        .badge-in_progress { background: #cce5ff; color: #004085; }
+        .badge-resolved    { background: #d4edda; color: #155724; }
+
+        /* ── Report button ── */
+        .btn {
+            display: inline-block;
+            background: #1a6b3c;
+            color: white;
+            padding: 11px 22px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            margin-top: 20px;
+        }
+        .btn:hover { background: #145530; }
+
+        .empty { color: #999; font-style: italic; margin-top: 10px; }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: #aaa;
+            font-size: 0.8rem;
+            margin-top: 40px;
+            background: #1a3c5e;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="display: flex; align-items: center;">
+        <img src="{% static 'images/logo.svg' %}" alt="Community Service Logo" style="height: 40px; margin-right: 10px;">
+        <h1 style="font-size: 1.2rem; margin: 0;">CivicTrack Portal</h1>
+    </div>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'submit_report' %}">Report Issue</a>
+        <a href="{% url 'dashboard' %}">Track Issues</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h2 class="page-title"> Track Issues – Dashboard</h2>
+
+    
+    <div class="stats-bar">
+        <a href="{% url 'dashboard' %}" class="stat-card all">
+            <div class="stat-number">{{ pending_count|add:in_progress_count|add:resolved_count }}</div>
+            <div class="stat-label">Total Issues</div>
+        </a>
+        <a href="{% url 'filter_issues' 'pending' %}" class="stat-card pending">
+            <div class="stat-number">{{ pending_count }}</div>
+            <div class="stat-label">🔴 Not Fixed</div>
+        </a>
+        <a href="{% url 'filter_issues' 'in_progress' %}" class="stat-card in_progress">
+            <div class="stat-number">{{ in_progress_count }}</div>
+            <div class="stat-label">🟡 In Progress</div>
+        </a>
+        <a href="{% url 'filter_issues' 'resolved' %}" class="stat-card resolved">
+            <div class="stat-number">{{ resolved_count }}</div>
+            <div class="stat-label">🟢 Resolved</div>
+        </a>
+    </div>
+
+  
+    <div class="legend">
+        <span class="legend-title">🗺️ Map Key:</span>
+        <span><span class="dot dot-red"></span> Red = Not Fixed</span>
+        <span><span class="dot dot-yellow"></span> Yellow = In Progress</span>
+        <span><span class="dot dot-green"></span> Green = Fixed / Resolved</span>
+    </div>
+
+    
+    <div class="filter-bar">
+        <a href="{% url 'dashboard' %}" class="filter-btn all">All Issues</a>
+        <a href="{% url 'filter_issues' 'pending' %}" class="filter-btn pending">🔴 Not Fixed</a>
+        <a href="{% url 'filter_issues' 'in_progress' %}" class="filter-btn in_progress">🟡 In Progress</a>
+        <a href="{% url 'filter_issues' 'resolved' %}" class="filter-btn resolved">🟢 Resolved</a>
+    </div>
+
+    
+    {% if issues %}
+        {% for issue in issues %}
+        <div class="issue-card {{ issue.status }}">
+            <div class="issue-info">
+                <h3>{{ issue.title }}</h3>
+                <p>{{ issue.description }}</p>
+                <div class="issue-meta">
+                    📍 {{ issue.location }} &nbsp;|&nbsp;
+                    🏷️ {{ issue.get_category_display }} &nbsp;|&nbsp;
+                    🕒 {{ issue.submitted_at|date:"d M Y" }}
+                    {% if issue.anonymous %}&nbsp;|&nbsp; 🕵️ Anonymous{% endif %}
+                </div>
+            </div>
+            <span class="badge badge-{{ issue.status }}">{{ issue.get_status_display }}</span>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="empty">No issues found{% if filter %} with status "{{ filter }}"{% endif %}.</p>
+    {% endif %}
+
+    <a href="{% url 'submit_report' %}" class="btn">+ Report New Issue</a>
+
+</div>
+
+<footer>
+    <h3>Contact Us</h3>
+    <p>Email: info@civictrack.gov.za</p>
+    <p>Phone: +27 21 123 4567</p>
+    <p>Address: 123 Civic Street, Kimberley, South Africa</p>
+    <p>&copy; 2026 CivicTrack. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

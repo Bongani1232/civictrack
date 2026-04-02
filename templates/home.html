@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="text-align:center; padding:50px 30px;">
+    <div style="font-size:60px; margin-bottom:16px;"></div>
+    <h1 style="font-size:32px; margin-bottom:12px;">Welcome to CivicTrack</h1>
+    <p style="color:#555; font-size:17px; max-width:560px; margin:0 auto 30px;">
+        Report and track community service delivery issues in your area.
+        Every report gets a reference number so you can follow up anytime.
+    </p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+        <a href="/reports/submit/" class="btn" style="font-size:17px; padding:14px 32px;">Report an Issue</a>
+        <a href="/dashboard/" class="btn btn-outline" style="font-size:17px; padding:14px 32px;">View Dashboard</a>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:50px; text-align:left;">
+        <div style="background:#f0f7ff; border-radius:10px; padding:20px;">
+            <h2 style="font-size:16px; margin-bottom:6px;">Report Issues</h2>
+            <p style="color:#555; font-size:14px;">Water, roads, electricity and waste.Report any problem with a photo and location.</p>
+        </div>
+        <div style="background:#f0fff4; border-radius:10px; padding:20px;">
+            <h2 style="font-size:16px; margin-bottom:6px;">Track Progress</h2>
+            <p style="color:#555; font-size:14px;">Get a reference number and follow your report from submission to resolution.</p>
+        </div>
+        <div style="background:#fff8f0; border-radius:10px; padding:20px;">
+            <h2 style="font-size:16px; margin-bottom:6px;">Community View</h2>
+            <p style="color:#555; font-size:14px;">See all reported issues in your area and hold the municipality accountable.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

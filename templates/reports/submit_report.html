@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h1>📋 Report an Issue</h1>
+    <p style="color:#555; margin-bottom:28px;">Fill in the form below. You will receive a reference number after submitting.</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Category with icon buttons -->
+        <div class="form-group">
+            <label>Category</label>
+            <div class="category-grid">
+                <label class="cat-btn">
+                    <input type="radio" name="category" value="water" required>
+                    <span class="cat-icon">💧</span>Water
+                </label>
+                <label class="cat-btn">
+                    <input type="radio" name="category" value="roads">
+                    <span class="cat-icon">🛣️</span>Roads
+                </label>
+                <label class="cat-btn">
+                    <input type="radio" name="category" value="electricity">
+                    <span class="cat-icon">⚡</span>Electricity
+                </label>
+                <label class="cat-btn">
+                    <input type="radio" name="category" value="waste">
+                    <span class="cat-icon">🗑️</span>Waste
+                </label>
+                <label class="cat-btn">
+                    <input type="radio" name="category" value="other">
+                    <span class="cat-icon">📌</span>Other
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>📷 Upload Photo</label>
+            <input type="file" name="photo" accept="image/*">
+            <small style="color:#777; margin-top:4px; display:block;">Optional — helps the municipality understand the issue faster.</small>
+        </div>
+
+        <div class="form-group">
+            <label>📍 Location</label>
+            <input type="text" name="location" placeholder="e.g. Zone 3, Galeshewe" required>
+        </div>
+
+        <div class="form-group">
+            <label>📝 Description</label>
+            <textarea name="description" rows="4" placeholder="Briefly describe the issue..." required></textarea>
+        </div>
+
+        <!-- AI IMPROVEMENT 1: Anonymous reporting toggle -->
+        <div class="form-group">
+            <label>Privacy</label>
+            <div class="anon-box">
+                <input type="checkbox" name="anonymous" id="anon">
+                <div>
+                    <strong style="color:#5d4037; font-size:15px;">Submit anonymously</strong>
+                    <p style="font-size:13px; color:#777; margin-top:3px;">
+                        Your identity will not be attached to this report. Added after AI evaluation identified privacy as a barrier to reporting.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn" style="width:100%; padding:14px; font-size:16px;">
+            Submit Report 
+        </button>
+    </form>
+</div>
+
+<script>
+document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('selected'));
+        this.classList.add('selected');
+    });
+});
+</script>
+{% endblock %}

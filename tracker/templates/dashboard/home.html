@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Community Service Tracker</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        .logo { margin-bottom: 20px; }
+        a { display: inline-block; margin: 20px; padding: 10px 20px; background: blue; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="logo">
+        <img src="{% static 'images/logo.svg' %}" alt="Community Service Logo" style="height: 60px;">
+    </div>
+    <h1>Welcome to the Community Service Tracker</h1>
+    <p>Report and track service delivery issues in your area.</p>
+    <a href="/reports/report/">Report an Issue</a>
+    <a href="/dashboard/">View Dashboard</a>
+</body>
+</html>

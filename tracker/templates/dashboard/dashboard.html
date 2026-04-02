@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Dashboard - Community Service Tracker</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .logo { text-align: center; margin-bottom: 20px; }
+        h1 { color: #333; }
+        .issue { border: 1px solid #ccc; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .status { font-weight: bold; }
+        .pending { color: orange; }
+        .in_progress { color: blue; }
+        .resolved { color: green; }
+    </style>
+</head>
+<body>
+    <div class="logo">
+        <img src="{% static 'images/logo.svg' %}" alt="Community Service Logo" style="height: 50px;">
+    </div>
+    <h1>Community Service Dashboard</h1>
+    <a href="/">Home</a> | <a href="/reports/report/">Report Issue</a>
+    <h2>Reported Issues</h2>
+    {% for issue in issues %}
+        <div class="issue">
+            <h3>{{ issue.title }} ({{ issue.reference_number }})</h3>
+            <p><strong>Location:</strong> {{ issue.location }}</p>
+            <p><strong>Description:</strong> {{ issue.description }}</p>
+            <p class="status {{ issue.status }}">{{ issue.status|title }}</p>
+            <p><strong>Reported:</strong> {{ issue.created_at }}</p>
+            {% if issue.photo %}
+                <img src="{{ issue.photo.url }}" alt="Issue photo" style="max-width: 200px;">
+            {% endif %}
+        </div>
+    {% endfor %}
+</body>
+</html>
